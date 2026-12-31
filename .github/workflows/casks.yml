@@ -57,7 +57,8 @@ jobs:
           echo "TOKENS=$tokens" >> "$GITHUB_ENV"
 
       - name: brew style
-        run: brew style leuchtraketen/tap
+        # Formula/ is maintained by a separate updater and not checked here.
+        run: brew style Casks .github/workflows/casks.yml
 
       - name: brew audit
         if: env.TOKENS != ''
