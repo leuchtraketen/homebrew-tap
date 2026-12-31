@@ -6,7 +6,6 @@ cask "lr-grundschutz-manager" do
 
     url "https://grundschutz.leuchtraketen.dev/files/grundschutz/lr-Grundschutz-Manager-#{version}-arm64.dmg"
   end
-
   on_intel do
     sha256 "895637553141ae924d793c8e430182c029140d526e9675b73c5abf99b524598d"
 

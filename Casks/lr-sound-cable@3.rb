@@ -21,8 +21,8 @@ cask "lr-sound-cable@3" do
 
   pkg "lr Sound Cable.pkg"
 
-  uninstall pkgutil: "com.leuchtraketen.soundcable.pkg",
-            quit:    "com.leuchtraketen.soundcable"
+  uninstall quit:    "com.leuchtraketen.soundcable",
+            pkgutil: "com.leuchtraketen.soundcable.pkg"
 
   zap trash: [
     "~/Library/Application Support/com.leuchtraketen.soundcable",
