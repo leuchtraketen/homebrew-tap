@@ -83,8 +83,23 @@ jobs:
                   print(app)
           ')
             if [ -z "$apps" ]; then
-              apps=$(pkgutil --files com.leuchtraketen.soundcable.pkg | grep -E '^Applications/[^/]+\.app$' | sed 's|^Applications/||')
+              # pkg cask: the apps are the top-level bundles in /Applications of the installed receipt(s).
+              apps=$(brew info --cask --json=v2 "$cask" | python3 -c '
+          import json, subprocess, sys
+          cask = json.load(sys.stdin)["casks"][0]
+          for item in cask["artifacts"]:
+              for entry in item.get("uninstall", []):
+                  ids = entry.get("pkgutil", [])
+                  for pkg in [ids] if isinstance(ids, str) else ids:
+                      files = subprocess.run(["pkgutil", "--files", pkg], capture_output=True, text=True, check=True).stdout
+                      for line in files.splitlines():
+                          parts = line.removeprefix("./").split("/")
+                          if len(parts) == 2 and parts[0] == "Applications" and parts[1].endswith(".app"):
+                              print(parts[1])
+          ')
             fi
+            echo "Apps: ${apps:-none}"
+            test -n "$apps"
             while IFS= read -r app; do
               test -d "/Applications/$app"
               codesign --verify --deep --strict --verbose=2 "/Applications/$app"
