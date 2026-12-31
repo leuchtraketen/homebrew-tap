@@ -42,7 +42,7 @@ jobs:
           mkdir -p "$(dirname "$tap_dir")"
           rm -rf "$tap_dir"
           ln -s "$GITHUB_WORKSPACE" "$tap_dir"
-          if brew commands --quiet | grep -qx trust; then brew trust leuchtraketen/tap; fi
+          if grep -qx trust < <(brew commands --quiet); then brew trust leuchtraketen/tap; fi
           brew tap-info leuchtraketen/tap
 
       - name: Select casks
