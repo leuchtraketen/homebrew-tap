@@ -1,0 +1,118 @@
+name: Casks
+
+on:
+  push:
+    branches: ["casks", "update/**"]
+    paths-ignore: ["Formula/**"]
+  pull_request:
+    paths-ignore: ["Formula/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: casks-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  script:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m unittest discover -s scripts -v
+
+  casks:
+    runs-on: macos-latest
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_ANALYTICS: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Provide tap from checkout
+        run: |
+          tap_dir="$(brew --repository)/Library/Taps/leuchtraketen/homebrew-tap"
+          mkdir -p "$(dirname "$tap_dir")"
+          rm -rf "$tap_dir"
+          ln -s "$GITHUB_WORKSPACE" "$tap_dir"
+          if brew commands --quiet | grep -qx trust; then brew trust leuchtraketen/tap; fi
+          brew tap-info leuchtraketen/tap
+
+      - name: Select casks
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || [ "$GITHUB_REF_NAME" = casks ]; then
+            files=$(ls Casks/*.rb)
+          else
+            files=$(git diff --name-only --diff-filter=AM origin/main...HEAD -- 'Casks/*.rb')
+          fi
+          tokens=$(for f in $files; do basename "$f" .rb; done | tr '\n' ' ')
+          echo "Casks: ${tokens:-none}"
+          echo "TOKENS=$tokens" >> "$GITHUB_ENV"
+
+      - name: brew style
+        run: brew style leuchtraketen/tap
+
+      - name: brew audit
+        if: env.TOKENS != ''
+        run: |
+          for t in $TOKENS; do
+            brew audit --cask --new --online "leuchtraketen/tap/$t"
+          done
+
+      - name: Install and uninstall
+        if: env.TOKENS != ''
+        run: |
+          set -euo pipefail
+          for t in $TOKENS; do
+            cask="leuchtraketen/tap/$t"
+            echo "::group::$t"
+            brew install --cask "$cask"
+            apps=$(brew info --cask --json=v2 "$cask" | python3 -c '
+          import json, sys
+          cask = json.load(sys.stdin)["casks"][0]
+          for item in cask["artifacts"]:
+              for app in item.get("app", []):
+                  print(app)
+          ')
+            if [ -z "$apps" ]; then
+              apps=$(pkgutil --files com.leuchtraketen.soundcable.pkg | grep -E '^Applications/[^/]+\.app$' | sed 's|^Applications/||')
+            fi
+            while IFS= read -r app; do
+              test -d "/Applications/$app"
+              codesign --verify --deep --strict --verbose=2 "/Applications/$app"
+              spctl -a -vv "/Applications/$app"
+            done <<< "$apps"
+            brew uninstall --cask "$cask"
+            while IFS= read -r app; do
+              test ! -e "/Applications/$app"
+            done <<< "$apps"
+            echo "::endgroup::"
+          done
+
+  promote:
+    if: github.event_name == 'push' && startsWith(github.ref_name, 'update/')
+    needs: [script, casks]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fast-forward main and delete branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          if ! git merge-base --is-ancestor origin/main HEAD; then
+            git rebase origin/main
+          fi
+          git push origin HEAD:main
+          git push origin --delete "$GITHUB_REF_NAME"
