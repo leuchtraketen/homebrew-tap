@@ -1,0 +1,79 @@
+{
+  "taskbar": {
+    "host": "taskbar",
+    "token": "lr-taskbar",
+    "versioned": true,
+    "file": "lr-taskbar.rb",
+    "major_file": "lr-taskbar@{major}.rb",
+    "kinds": []
+  },
+  "wedge": {
+    "host": "wedge",
+    "token": "lr-wedge",
+    "versioned": true,
+    "file": "lr-wedge.rb",
+    "major_file": "lr-wedge@{major}.rb",
+    "kinds": []
+  },
+  "eakte": {
+    "host": "e-akte",
+    "token": "lr-e-akte-viewer",
+    "versioned": true,
+    "file": "lr-e-akte-viewer.rb",
+    "major_file": "lr-e-akte-viewer@{major}.rb",
+    "kinds": []
+  },
+  "fluchtplan": {
+    "host": "fluchtplan",
+    "token": "lr-fluchtplan-studio",
+    "versioned": true,
+    "file": "lr-fluchtplan-studio.rb",
+    "major_file": "lr-fluchtplan-studio@{major}.rb",
+    "kinds": []
+  },
+  "redactor": {
+    "host": "redactor",
+    "token": "lr-redactor",
+    "versioned": true,
+    "file": "lr-redactor.rb",
+    "major_file": "lr-redactor@{major}.rb",
+    "kinds": [
+      "mac-arm64"
+    ]
+  },
+  "soundcable": {
+    "host": "sound-cable",
+    "token": "lr-sound-cable",
+    "versioned": true,
+    "file": "lr-sound-cable.rb",
+    "major_file": "lr-sound-cable@{major}.rb",
+    "kinds": []
+  },
+  "soundmixer": {
+    "host": "sound-mixer",
+    "token": "lr-sound-mixer",
+    "versioned": true,
+    "file": "lr-sound-mixer.rb",
+    "major_file": "lr-sound-mixer@{major}.rb",
+    "kinds": []
+  },
+  "activity": {
+    "host": "activity",
+    "token": "lr-activity-tracker",
+    "versioned": false,
+    "file": "lr-activity-tracker.rb",
+    "major_file": "lr-activity-tracker@{major}.rb",
+    "kinds": []
+  },
+  "grundschutz": {
+    "host": "grundschutz",
+    "token": "lr-grundschutz-manager",
+    "versioned": false,
+    "file": "lr-grundschutz-manager.rb",
+    "major_file": "lr-grundschutz-manager@{major}.rb",
+    "kinds": [
+      "mac-arm64",
+      "mac-x64"
+    ]
+  }
+}
