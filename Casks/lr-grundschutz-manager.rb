@@ -1,13 +1,13 @@
 cask "lr-grundschutz-manager" do
-  version "3.10.0"
+  version "3.11.0"
 
   on_arm do
-    sha256 "32aa4a3df176d9ff06150eef74f604bbc507351d0846fae508351568138d5758"
+    sha256 "aebc2b1659b4b6fe5ceb500bef08142f2753f4cfc86c795215ed290c6174f7a3"
 
     url "https://grundschutz.leuchtraketen.dev/files/grundschutz/lr-Grundschutz-Manager-#{version}-arm64.dmg"
   end
   on_intel do
-    sha256 "895637553141ae924d793c8e430182c029140d526e9675b73c5abf99b524598d"
+    sha256 "d635a3f55f2d8eba173c0a31de17377889291ce8cf94d865465c9191916d4c92"
 
     url "https://grundschutz.leuchtraketen.dev/files/grundschutz/lr-Grundschutz-Manager-#{version}-x64.dmg"
   end
