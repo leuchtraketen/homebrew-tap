@@ -1,6 +1,6 @@
 cask "lr-sound-cable@3" do
-  version "3.12.0"
-  sha256 "8a1d31210a4e372799e36da28b8a3e9866358da6fb7b2f602ae4bd885cf45413"
+  version "3.13.0"
+  sha256 "5ed3aef139ae05a54dbd4212fa833bf54ab8b77eb5a93e76e49cc9d1411b5f8c"
 
   url "https://sound-cable.leuchtraketen.dev/files/soundcable/lr-Sound-Cable-#{version}.dmg"
   name "lr Sound Cable"
