@@ -1,6 +1,6 @@
 cask "lr-sound-mixer@2" do
-  version "2.17.0"
-  sha256 "8aff177343e2f2a5409880fb3b8f674c13d07be7e3804a4d58ffe697f2753975"
+  version "2.18.0"
+  sha256 "d82553c9aa039154a877ff518bfb55d09a677e8a398bc270223897f7f0b41feb"
 
   url "https://sound-mixer.leuchtraketen.dev/files/soundmixer/lr-Sound-Mixer-#{version}.dmg"
   name "lr Sound Mixer"
