@@ -1,6 +1,6 @@
 cask "lr-wedge" do
-  version "1.11.0"
-  sha256 "e5fefc05217c8af828674f323740d03137efd9be0139a025490a490e33b1b929"
+  version "1.11.1"
+  sha256 "0b2088493d3d7f8ce5acc962857133ab82b9502340dfa7325d8cc7a87f3321eb"
 
   url "https://wedge.leuchtraketen.dev/files/wedge/lr-Wedge-#{version}.dmg"
   name "lr Wedge"
