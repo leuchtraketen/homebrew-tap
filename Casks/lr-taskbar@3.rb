@@ -1,6 +1,6 @@
 cask "lr-taskbar@3" do
-  version "3.6.0"
-  sha256 "258327b4d78a98871bb4223115554c3aa28ab456d16d2263e4df3490e2c1f4e8"
+  version "3.7.0"
+  sha256 "a016b59a69fc3d1ef696f30296eeb7a7a0d336f53ea7fca877f40cb3977c4dd8"
 
   url "https://taskbar.leuchtraketen.dev/files/taskbar/lr-Taskbar-#{version}.dmg"
   name "lr Taskbar"
