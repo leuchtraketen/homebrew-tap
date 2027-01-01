@@ -14,6 +14,7 @@ cask "lr-fluchtplan-studio" do
     end
   end
 
+  auto_updates true
   conflicts_with cask: "lr-fluchtplan-studio@2"
   depends_on macos: :sonoma
 
