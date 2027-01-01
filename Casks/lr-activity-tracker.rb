@@ -1,6 +1,6 @@
 cask "lr-activity-tracker" do
-  version "2.8.0"
-  sha256 "5f120e99516ae84807e5a19c14eacd4a54f70b0a41ffc2f0cbe87a178400fbb4"
+  version "2.9.0"
+  sha256 "61de2e940b2152f6bc2b89970e4cbe8fbe3ab1a6f022cf5f469d37f01bc520a3"
 
   url "https://activity.leuchtraketen.dev/files/activity/lr-Activity-Tracker-#{version}.dmg"
   name "lr Activity Tracker"
