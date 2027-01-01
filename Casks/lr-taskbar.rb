@@ -14,6 +14,7 @@ cask "lr-taskbar" do
     end
   end
 
+  auto_updates true
   conflicts_with cask: "lr-taskbar@3"
   depends_on macos: :sequoia
 

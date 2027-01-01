@@ -14,6 +14,7 @@ cask "lr-wedge@1" do
     end
   end
 
+  auto_updates true
   conflicts_with cask: "lr-wedge"
   depends_on macos: :sequoia
 
