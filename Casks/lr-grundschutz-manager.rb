@@ -23,6 +23,7 @@ cask "lr-grundschutz-manager" do
     end
   end
 
+  auto_updates true
   depends_on macos: :sonoma
 
   app "lr Grundschutz Manager.app"
