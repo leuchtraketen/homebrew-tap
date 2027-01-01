@@ -14,6 +14,7 @@ cask "lr-e-akte-viewer" do
     end
   end
 
+  auto_updates true
   conflicts_with cask: "lr-e-akte-viewer@1"
   depends_on macos: :sequoia
 
