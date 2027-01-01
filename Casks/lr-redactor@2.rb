@@ -1,6 +1,6 @@
 cask "lr-redactor@2" do
-  version "2.8.0"
-  sha256 "c280be46c47b312e2fe2c33bbf839040be1f65a2cd478b3f46a5758f125dfbeb"
+  version "2.9.0"
+  sha256 "065fb944247612ad1680ca35453d7b6fc4fcb6eb966761f8e43ca55cdd09a42e"
 
   url "https://redactor.leuchtraketen.dev/files/redactor/lr-Redactor-#{version}-arm64.dmg"
   name "lr Redactor"

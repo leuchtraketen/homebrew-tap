@@ -1,6 +1,6 @@
 cask "lr-fluchtplan-studio" do
-  version "2.13.0"
-  sha256 "6c0aeaffbca4ea8a06f4842080bc1645b9f2b59b98b588dd88fa4c5c75a04050"
+  version "2.14.0"
+  sha256 "42dce88f174844394d9aedf8d03534e305eb9e5f86233f731b569a727fee70d1"
 
   url "https://fluchtplan.leuchtraketen.dev/files/fluchtplan/lr_fluchtplan-#{version}.dmg"
   name "lr Fluchtplan Studio"
