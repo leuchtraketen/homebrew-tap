@@ -1,6 +1,6 @@
 cask "lr-e-akte-viewer" do
-  version "1.12.0"
-  sha256 "676b4b8aa254ba007bb5d67609c39718be13cec98d916eb5107ce32d6e8739e5"
+  version "1.13.0"
+  sha256 "ea0ec1a46155809bd8e10cc882c3d64a411dc1c97f5ea9d08d8e90fe4cd90791"
 
   url "https://e-akte.leuchtraketen.dev/files/eakte/lr-E-Akte-Viewer-#{version}.dmg"
   name "lr E-Akte Viewer"
